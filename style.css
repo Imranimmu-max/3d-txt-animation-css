@@ -1,0 +1,115 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    height: 100vh;
+}
+
+.container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 160px 30px, #ddd, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: sparkle 3s linear infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.falling-text {
+    position: absolute;
+    color: #00bfff;
+    font-weight: bold;
+    text-shadow: 
+        0 0 5px #00bfff,
+        0 0 10px #00bfff,
+        0 0 15px #00bfff,
+        0 0 20px #00bfff,
+        0 0 35px #00bfff,
+        0 0 40px #00bfff;
+    animation: fall linear infinite;
+    white-space: nowrap;
+}
+
+.falling-heart {
+    position: absolute;
+    color: #ff4444;
+    font-size: 20px;
+    animation: fall linear infinite;
+    text-shadow: 
+        0 0 5px #ff4444,
+        0 0 10px #ff4444,
+        0 0 15px #ff4444;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(calc(100vh + 100px));
+        opacity: 0;
+    }
+}
+
+.falling-text.small {
+    font-size: 14px;
+    animation-duration: 8s;
+}
+
+.falling-text.medium {
+    font-size: 18px;
+    animation-duration: 10s;
+}
+
+.falling-text.large {
+    font-size: 24px;
+    animation-duration: 12s;
+}
+
+.falling-text.extra-large {
+    font-size: 32px;
+    animation-duration: 15s;
+}
+
+.falling-heart.small {
+    font-size: 16px;
+    animation-duration: 9s;
+}
+
+.falling-heart.medium {
+    font-size: 24px;
+    animation-duration: 11s;
+}
+
+.falling-heart.large {
+    font-size: 32px;
+    animation-duration: 13s;
+}
